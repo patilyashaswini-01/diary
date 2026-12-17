@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}{% if is_edit %}Edit memory{% else %}Write a memory{% endif %} · My Personal Diary{% endblock %}
+{% block content %}
+<div class="page-title-row"><div><p class="eyebrow">A PAGE JUST FOR YOU</p><h1>{% if is_edit %}Edit your memory{% else %}Write a new memory{% endif %}</h1><p class="page-subtitle">There is no right way to write. Just begin wherever you are.</p></div><a class="btn btn-outline-soft" href="{% if is_edit %}{{ entry.get_absolute_url }}{% else %}{% url 'diary:list' %}{% endif %}"><i class="fa-solid fa-arrow-left"></i> Back</a></div>
+<form method="post" enctype="multipart/form-data" class="panel entry-form">{% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="form-section-label"><i class="fa-regular fa-pen-to-square"></i> The memory</div>
+  <div class="mb-3"><label for="{{ form.title.id_for_label }}" class="form-label">Title</label>{{ form.title }}{{ form.title.errors }}</div>
+  <div class="form-two-col"><div class="mb-3"><label for="{{ form.date.id_for_label }}" class="form-label">Date</label>{{ form.date }}{{ form.date.errors }}</div><div class="mb-3"><label for="{{ form.mood.id_for_label }}" class="form-label">How did you feel?</label>{{ form.mood }}{{ form.mood.errors }}</div></div>
+  <div class="mb-3"><label for="{{ form.weather.id_for_label }}" class="form-label">Weather <span class="optional-label">optional</span></label>{{ form.weather }}{{ form.weather.errors }}</div>
+  <div class="mb-3"><label for="{{ form.description.id_for_label }}" class="form-label">Your thoughts</label>{{ form.description }}{{ form.description.errors }}</div>
+  <div class="mb-3"><label for="{{ form.image.id_for_label }}" class="form-label">Add a photo <span class="optional-label">optional · JPG, PNG, GIF or WebP, max 5 MB</span></label>{{ form.image }}{{ form.image.errors }}<div class="upload-preview" data-upload-preview aria-live="polite">{% if is_edit and entry.image %}<img src="{{ entry.image.url }}" alt="Current diary photo"><span>Current photo</span>{% else %}<i class="fa-regular fa-images"></i><span>Your photo preview will appear here</span>{% endif %}</div></div>
+  <div class="mb-4"><label for="{{ form.tags_text.id_for_label }}" class="form-label">{{ form.tags_text.label }}</label>{{ form.tags_text }}<div class="form-text">{{ form.tags_text.help_text }}</div>{{ form.tags_text.errors }}</div>
+  <div class="form-check favorite-check mb-4">{{ form.is_favorite }}<label class="form-check-label" for="{{ form.is_favorite.id_for_label }}">Keep this one in my favorites</label></div>
+  <div class="form-actions"><button type="submit" class="btn btn-primary"><i class="fa-regular fa-floppy-disk"></i> Save memory</button><a class="btn btn-outline-soft" href="{% if is_edit %}{{ entry.get_absolute_url }}{% else %}{% url 'diary:list' %}{% endif %}">Cancel</a></div>
+</form>
+{% endblock %}

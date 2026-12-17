@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}{{ task.title }} · Daylight Tasks{% endblock %}
+{% block content %}
+<section class="welcome"><div><p class="eyebrow">TASK DETAILS</p><h1>{{ task.title }}</h1></div><a class="button button-quiet" href="{% url 'planner:list' %}">← All tasks</a></section>
+<article class="panel detail-card">
+  <div class="task-meta"><span class="status status-{{ task.status }}">{{ task.get_status_display }}</span><span class="priority priority-{{ task.priority }}">{{ task.get_priority_display }} priority</span></div>
+  {% if task.description %}<section class="detail-section"><h2>Description</h2><p>{{ task.description|linebreaksbr }}</p></section>{% endif %}
+  <dl class="detail-meta"><div><dt>Due date</dt><dd>{% if task.due_date %}{{ task.due_date|date:"F j, Y" }}{% else %}No deadline{% endif %}</dd></div><div><dt>Due time</dt><dd>{{ task.due_time|time:"g:i A"|default:"Not set" }}</dd></div><div><dt>Category</dt><dd>{{ task.category|default:"Uncategorized" }}</dd></div><div><dt>Created</dt><dd>{{ task.created_at|date:"M j, Y, g:i A" }}</dd></div></dl>
+  <div class="form-actions">
+    <a class="button button-quiet" href="{% url 'planner:edit' task.pk %}">Edit</a>
+    <form method="post" action="{% url 'planner:set_status' task.pk %}">{% csrf_token %}<input type="hidden" name="status" value="{% if task.status == 'completed' %}pending{% else %}completed{% endif %}"><input type="hidden" name="next" value="detail"><button class="button button-primary" type="submit">{% if task.status == 'completed' %}Mark pending{% else %}Mark completed{% endif %}</button></form>
+    <a class="button button-danger" href="{% url 'planner:delete' task.pk %}">Delete</a>
+  </div>
+</article>
+{% endblock %}

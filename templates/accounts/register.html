@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Create your diary · Little Moments{% endblock %}
+{% block public_content %}
+<section class="auth-page">
+  <div class="auth-aside register-aside" role="img" aria-label="A calm, flower-filled evening sky"><span class="auth-aside-kicker">A SPACE THAT'S ALL YOURS</span><p class="auth-aside-quote">“Your story doesn't need to be perfect to be beautiful.”</p><span class="handwritten">begin wherever you are</span></div>
+  <div class="auth-card auth-card-register">
+    <span class="auth-icon"><i class="fa-solid fa-feather-pointed"></i></span>
+    <p class="eyebrow">A SPACE THAT'S ALL YOURS</p><h1>Begin your story</h1><p class="auth-subtitle">A few little details, then your quiet corner is ready.</p>
+    <form method="post" class="auth-form">{% csrf_token %}
+      {% for field in form %}<div class="field-wrap"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="field-error" role="alert">{{ error }}</div>{% endfor %}{% if field.help_text %}<div class="form-hint">{{ field.help_text }}</div>{% endif %}</div>{% endfor %}
+      {% if form.non_field_errors %}<div class="form-alert" role="alert">{{ form.non_field_errors }}</div>{% endif %}
+      <button class="button button-primary auth-submit" type="submit">Create my diary <i class="fa-solid fa-arrow-right"></i></button>
+    </form>
+    <p class="auth-switch">Already have a little space? <a href="{% url 'accounts:login' %}">Sign in</a></p>
+    <div class="auth-privacy"><i class="fa-solid fa-lock"></i> Your memories stay yours.</div>
+  </div>
+</section>
+{% endblock %}

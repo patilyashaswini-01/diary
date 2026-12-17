@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Profile · My Personal Diary{% endblock %}
+{% block content %}
+<div class="page-title-row"><div><p class="eyebrow">YOUR ACCOUNT, YOUR WAY</p><h1>Profile & settings</h1><p class="page-subtitle">Keep your details up to date. Your diary stays yours.</p></div></div>
+<div class="profile-layout"><section class="panel profile-card"><div class="section-heading"><div><p class="eyebrow">YOUR DETAILS</p><h2>Profile information</h2></div></div>
+<form method="post">{% csrf_token %}<input type="hidden" name="save_profile" value="1">{% for field in user_form %}<div class="mb-3"><label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>{{ field }}{% for error in field.errors %}<div class="field-error">{{ error }}</div>{% endfor %}</div>{% endfor %}<button class="btn btn-primary" type="submit">Save profile</button></form>
+<div class="profile-divider"></div><p class="eyebrow">SECURITY</p><h3 class="subsection-title">Password</h3><p class="soft-copy">Choose a strong, unique password to keep your memories private.</p><a class="btn btn-outline-soft" href="{% url 'accounts:password_change' %}">Change password <i class="fa-solid fa-arrow-right"></i></a></section>
+<section class="panel avatar-card"><div class="section-heading"><div><p class="eyebrow">A LITTLE PERSONAL TOUCH</p><h2>Profile photo</h2></div></div>
+<div class="avatar-preview">{% if user.profile.avatar %}<img src="{{ user.profile.avatar.url }}" alt="Your profile photo">{% else %}<span>{{ user.username|first|upper }}</span>{% endif %}</div>
+<form method="post" enctype="multipart/form-data">{% csrf_token %}<input type="hidden" name="save_avatar" value="1"><label class="form-label" for="{{ avatar_form.avatar.id_for_label }}">Choose a photo</label>{{ avatar_form.avatar }}{% for error in avatar_form.avatar.errors %}<div class="field-error">{{ error }}</div>{% endfor %}<div class="form-text mb-3">JPG, PNG, GIF or WebP. Max 5 MB.</div><button class="btn btn-primary-soft" type="submit">Save photo</button></form></section></div>
+{% endblock %}

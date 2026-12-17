@@ -1,0 +1,5 @@
+{% extends "base.html" %}
+{% block title %}Delete memory · My Personal Diary{% endblock %}
+{% block content %}
+<div class="panel confirm-card"><span class="confirm-icon"><i class="fa-regular fa-trash-can"></i></span><p class="eyebrow">A MOMENT TO PAUSE</p><h1>Delete this memory?</h1><p>“{{ entry.title }}” will be permanently removed from your diary. This can't be undone.</p><div class="form-actions"><form method="post">{% csrf_token %}<button class="btn btn-danger-soft" type="submit">Yes, delete it</button></form><a class="btn btn-outline-soft" href="{{ entry.get_absolute_url }}">Keep this memory</a></div></div>
+{% endblock %}

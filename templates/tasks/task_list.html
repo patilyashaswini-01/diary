@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Daily tasks · Little Moments{% endblock %}
+{% block content %}
+<section class="task-page-heading">
+  <div><p class="eyebrow">ONE THING AT A TIME</p><h1>Your daily tasks</h1><p class="page-subtitle">A little structure for everything you want to make room for.</p></div>
+  <a class="button button-primary" href="{% url 'tasks:create' %}"><i class="fa-solid fa-plus"></i> Add a task</a>
+</section>
+
+<section class="panel task-filter-panel" aria-label="Search and filter tasks">
+  <form method="get" action="{% url 'tasks:list' %}" class="task-filter-form">
+    <div class="task-filter-search"><label class="visually-hidden" for="{{ filter_form.q.id_for_label }}">Search tasks</label>{{ filter_form.q }}</div>
+    <div><label class="visually-hidden" for="{{ filter_form.status.id_for_label }}">Filter by status</label>{{ filter_form.status }}</div>
+    <div><label class="visually-hidden" for="{{ filter_form.priority.id_for_label }}">Filter by priority</label>{{ filter_form.priority }}</div>
+    <div><label class="visually-hidden" for="{{ filter_form.category.id_for_label }}">Filter by category</label>{{ filter_form.category }}</div>
+    <div><label class="visually-hidden" for="{{ filter_form.due.id_for_label }}">Filter by due date</label>{{ filter_form.due }}</div>
+    <button class="button button-primary" type="submit"><i class="fa-solid fa-filter"></i> Filter</button>
+    {% if filter_form.errors %}<div class="task-filter-error">{{ filter_form.errors }}</div>{% endif %}
+  </form>
+</section>
+
+{% if tasks %}
+  <section class="task-card-list" aria-label="Tasks">
+    {% for task in tasks %}
+      <article class="task-card{% if task.status == 'completed' %} is-completed{% endif %}">
+        <form method="post" action="{% url 'tasks:complete' task.pk %}" class="task-complete-form">
+          {% csrf_token %}
+          <input type="hidden" name="status" value="{% if task.status == 'completed' %}pending{% else %}completed{% endif %}">
+          <button type="submit" class="task-check{% if task.status == 'completed' %} checked{% endif %}" aria-label="{% if task.status == 'completed' %}Mark {{ task.title }} pending{% else %}Mark {{ task.title }} completed{% endif %}">
+            <i class="fa-solid fa-check" aria-hidden="true"></i>
+          </button>
+        </form>
+        <div class="task-card-main">
+          <div class="task-card-title-row">
+            <a class="task-card-title" href="{% url 'tasks:detail' task.pk %}">{{ task.title }}</a>
+            <span class="task-priority priority-{{ task.priority }}">{{ task.get_priority_display }}</span>
+          </div>
+          {% if task.description %}<p class="task-card-description">{{ task.description|truncatechars:160 }}</p>{% endif %}
+          <div class="task-card-meta">
+            <span class="task-status status-{{ task.status }}">{{ task.get_status_display }}</span>
+            {% if task.category %}<span><i class="fa-regular fa-folder"></i> {{ task.category }}</span>{% endif %}
+            {% if task.due_date %}<span><i class="fa-regular fa-calendar"></i> {{ task.due_date|date:"M j, Y" }}{% if task.due_time %} · {{ task.due_time|time:"g:i A" }}{% endif %}</span>{% else %}<span><i class="fa-regular fa-calendar"></i> No deadline</span>{% endif %}
+          </div>
+        </div>
+        <div class="task-card-actions">
+          <a class="task-icon-action" href="{% url 'tasks:edit' task.pk %}" aria-label="Edit {{ task.title }}" title="Edit"><i class="fa-regular fa-pen-to-square"></i></a>
+          <form method="post" action="{% url 'tasks:delete' task.pk %}" onsubmit="return confirm('Delete this task?');">
+            {% csrf_token %}
+            <button class="task-icon-action task-delete-action" type="submit" aria-label="Delete {{ task.title }}" title="Delete"><i class="fa-regular fa-trash-can"></i></button>
+          </form>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+{% else %}
+  <section class="panel task-empty-state">
+    <span class="task-empty-icon"><i class="fa-regular fa-calendar-check"></i></span>
+    <h2>{% if request.GET %}No tasks match those filters{% else %}Your list is wonderfully clear{% endif %}</h2>
+    <p>{% if request.GET %}Try a different search or clear the filters.{% else %}Add a task whenever something needs a place in your day.{% endif %}</p>
+    {% if request.GET %}<a class="button button-soft" href="{% url 'tasks:list' %}">Clear filters</a>{% else %}<a class="button button-primary" href="{% url 'tasks:create' %}"><i class="fa-solid fa-plus"></i> Add your first task</a>{% endif %}
+  </section>
+{% endif %}
+{% endblock %}

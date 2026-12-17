@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Add a task · Little Moments{% endblock %}
+{% block content %}
+{% url 'tasks:list' as task_list_url %}
+{% include "tasks/_task_form.html" with heading="Add a new task" back_url=task_list_url %}
+{% endblock %}

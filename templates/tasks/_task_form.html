@@ -1,0 +1,22 @@
+<div class="task-page-heading">
+  <div><p class="eyebrow">MAKE A LITTLE PLAN</p><h1>{{ heading }}</h1><p class="page-subtitle">Give this task the details that will help you follow through.</p></div>
+  <a class="button button-soft" href="{{ back_url }}"><i class="fa-solid fa-arrow-left"></i> Back</a>
+</div>
+<form method="post" class="panel task-form">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="alert alert-danger">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="task-form-grid">
+    {% for field in form %}
+      <div class="task-form-field{% if field.name == 'description' %} task-form-wide{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %}<span class="required-mark"> *</span>{% else %}<span class="optional-label"> optional</span>{% endif %}</label>
+        {{ field }}
+        {% if field.help_text %}<small class="form-text">{{ field.help_text }}</small>{% endif %}
+        {% for error in field.errors %}<small class="task-field-error">{{ error }}</small>{% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+  <div class="task-form-actions">
+    <button type="submit" class="button button-primary"><i class="fa-regular fa-floppy-disk"></i> Save task</button>
+    <a class="button button-soft" href="{{ back_url }}">Cancel</a>
+  </div>
+</form>

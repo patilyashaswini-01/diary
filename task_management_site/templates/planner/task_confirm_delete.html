@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Delete task · Daylight Tasks{% endblock %}
+{% block content %}
+<section class="panel confirm-card">
+  <p class="eyebrow">ARE YOU SURE?</p>
+  <h1>Delete “{{ task.title }}”?</h1>
+  <p class="subtext">This task will be permanently removed from your list.</p>
+  <form method="post" class="form-actions">{% csrf_token %}<button class="button button-danger" type="submit">Delete task</button><a class="button button-quiet" href="{% url 'planner:detail' task.pk %}">Keep task</a></form>
+</section>
+{% endblock %}

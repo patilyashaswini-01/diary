@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}{{ entry.title }} · My Personal Diary{% endblock %}
+{% block content %}
+<div class="detail-back-row"><a href="{% url 'diary:list' %}" class="text-link"><i class="fa-solid fa-arrow-left"></i> Back to my diary</a><div class="detail-actions"><form method="post" action="{% url 'diary:favorite' entry.pk %}">{% csrf_token %}<input type="hidden" name="next" value="{{ request.get_full_path }}"><button type="submit" class="btn btn-outline-soft"><i class="{% if entry.is_favorite %}fa-solid{% else %}fa-regular{% endif %} fa-heart"></i> {% if entry.is_favorite %}Favorited{% else %}Add to favorites{% endif %}</button></form><a class="btn btn-outline-soft" href="{% url 'diary:update' entry.pk %}"><i class="fa-solid fa-pen"></i> Edit</a><a class="btn btn-danger-soft" href="{% url 'diary:delete' entry.pk %}"><i class="fa-regular fa-trash-can"></i> Delete</a></div></div>
+<article class="panel entry-detail">
+  <div class="detail-meta"><span><i class="fa-regular fa-calendar"></i> {{ entry.date|date:"l, F j, Y" }}</span><span class="mood-pill mood-{{ entry.mood }}"><i class="fa-regular fa-face-smile"></i> {{ entry.get_mood_display }}</span>{% if entry.weather %}<span class="weather-pill"><i class="fa-solid fa-cloud-sun"></i> {{ entry.get_weather_display }}</span>{% endif %}</div>
+  <h1>{{ entry.title }}</h1><div class="detail-rule"></div>
+  {% if entry.image %}<img class="detail-image" src="{{ entry.image.url }}" alt="Photo for {{ entry.title }}">{% endif %}
+  <div class="entry-prose">{{ entry.description|linebreaks }}</div>
+  {% if entry.tags.all %}<div class="tag-list detail-tags">{% for tag in entry.tags.all %}<span>#{{ tag.name }}</span>{% endfor %}</div>{% endif %}
+  <footer class="entry-timestamps">Written {{ entry.created_at|date:"M j, Y · g:i a" }}{% if entry.updated_at != entry.created_at %}<span> · Updated {{ entry.updated_at|date:"M j, Y · g:i a" }}</span>{% endif %}</footer>
+</article>
+{% endblock %}

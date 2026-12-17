@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Your Dashboard · My Personal Diary{% endblock %}
+{% block content %}
+<section class="welcome-row">
+  <div><p class="eyebrow">YOUR LITTLE CORNER OF THE WORLD</p><h1>Good to see you, {{ user.username }} <span class="wave">✦</span></h1><p class="page-subtitle">Take a breath. Your story is right here, one day at a time.</p></div>
+  <a class="btn btn-primary" href="{% url 'diary:create' %}"><i class="fa-solid fa-pen"></i> Write a memory</a>
+</section>
+<section class="stats-grid">
+  <div class="stat-card stat-lavender"><span class="stat-icon"><i class="fa-regular fa-bookmark"></i></span><div><span class="stat-label">All memories</span><strong>{{ total_entries }}</strong><small>little moments saved</small></div><i class="stat-decoration fa-solid fa-sparkles"></i></div>
+  <div class="stat-card stat-pink"><span class="stat-icon"><i class="fa-regular fa-sun"></i></span><div><span class="stat-label">Today</span><strong>{{ today_entries }}</strong><small>{% if today_entries %}beautiful moment{{ today_entries|pluralize }}{% else %}moments captured{% endif %}</small></div><i class="stat-decoration fa-regular fa-heart"></i></div>
+  <a class="stat-card stat-peach stat-card-link" href="{% url 'diary:favorites' %}"><span class="stat-icon"><i class="fa-regular fa-heart"></i></span><div><span class="stat-label">Treasured</span><strong>{{ user.diary_entries.filter.count }}</strong><small>favorite memories</small></div><i class="stat-decoration fa-solid fa-heart"></i></a>
+</section>
+<div class="dashboard-grid">
+  <section class="panel recent-panel">
+    <div class="section-heading"><div><p class="eyebrow">A LOOK BACK</p><h2>Recent memories</h2></div><a class="text-link" href="{% url 'diary:list' %}">See all <i class="fa-solid fa-arrow-right"></i></a></div>
+    {% if recent_entries %}<div class="recent-list">{% for entry in recent_entries %}<a class="recent-item" href="{{ entry.get_absolute_url }}"><span class="recent-date"><strong>{{ entry.date|date:"d" }}</strong><small>{{ entry.date|date:"M" }}</small></span><span class="recent-copy"><strong>{{ entry.title }}</strong><small>{{ entry.description|truncatechars:74 }}</small></span><span class="mood-emoji mood-{{ entry.mood }}" title="{{ entry.get_mood_display }}"><i class="fa-regular fa-face-smile"></i></span><i class="fa-solid fa-chevron-right recent-chevron"></i></a>{% endfor %}</div>{% else %}<div class="empty-state"><span class="empty-icon"><i class="fa-regular fa-feather"></i></span><h3>Your story starts here</h3><p>Save a thought, a moment, or simply how today felt.</p><a class="btn btn-primary-soft" href="{% url 'diary:create' %}">Write your first entry</a></div>{% endif %}
+  </section>
+  <div class="dashboard-side">
+    <section class="panel mini-calendar">
+      <div class="section-heading"><div><p class="eyebrow">YOUR DAYS</p><h2>{{ month_name }}</h2></div><a class="icon-link" href="{% url 'diary:calendar' %}" aria-label="Open calendar"><i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+      <div class="calendar-grid calendar-mini"><div class="calendar-weekday">M</div><div class="calendar-weekday">T</div><div class="calendar-weekday">W</div><div class="calendar-weekday">T</div><div class="calendar-weekday">F</div><div class="calendar-weekday">S</div><div class="calendar-weekday">S</div>
+        {% for week in calendar_rows %}{% for day in week %}{% if day %}<a class="calendar-day {% if day in entry_dates %}has-entry{% endif %} {% if day == today.day %}is-today{% endif %}" href="{% url 'diary:calendar' %}?year={{ today.year }}&month={{ today.month }}&date={{ today.year }}-{{ today.month|stringformat:'02d' }}-{{ day|stringformat:'02d' }}">{{ day }}</a>{% else %}<span class="calendar-day empty"></span>{% endif %}{% endfor %}{% endfor %}
+      </div>
+      <a class="calendar-add" href="{% url 'diary:create' %}"><i class="fa-solid fa-plus"></i> Add a memory</a>
+    </section>
+    <section class="panel mood-summary">
+      <div class="section-heading"><div><p class="eyebrow">CHECKING IN</p><h2>Your mood this month</h2></div><a class="icon-link" href="{% url 'mood:tracker' %}" aria-label="Mood tracker"><i class="fa-solid fa-arrow-right"></i></a></div>
+      {% if month_moods %}<div class="mood-stat-list">{% for item in month_moods %}<div class="mood-stat-row"><span class="mood-dot mood-{{ item.mood }}"></span><span>{{ item.mood|title }}</span><strong>{{ item.total }}</strong></div>{% endfor %}</div>{% else %}<p class="soft-copy">Your mood notes will find a home here.</p>{% endif %}
+    </section>
+    <section class="quote-card"><span class="quote-mark">“</span><p>{{ quote }}</p><small>A gentle thought for today</small><i class="fa-solid fa-sparkles quote-sparkle"></i></section>
+  </div>
+</div>
+{% endblock %}

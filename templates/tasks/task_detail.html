@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}{{ task.title }} · Daily tasks{% endblock %}
+{% block content %}
+<div class="task-page-heading">
+  <div><p class="eyebrow">YOUR TASK DETAILS</p><h1>{{ task.title }}</h1></div>
+  <a class="button button-soft" href="{% url 'tasks:list' %}"><i class="fa-solid fa-arrow-left"></i> All tasks</a>
+</div>
+<article class="panel task-detail-card{% if task.status == 'completed' %} is-completed{% endif %}">
+  <div class="task-detail-badges">
+    <span class="task-status status-{{ task.status }}">{{ task.get_status_display }}</span>
+    <span class="task-priority priority-{{ task.priority }}">{{ task.get_priority_display }} priority</span>
+  </div>
+  {% if task.description %}<div class="task-detail-section"><h2>Description</h2><p>{{ task.description|linebreaksbr }}</p></div>{% endif %}
+  <dl class="task-detail-meta">
+    <div><dt>Due date</dt><dd>{% if task.due_date %}{{ task.due_date|date:"F j, Y" }}{% else %}No deadline{% endif %}</dd></div>
+    <div><dt>Due time</dt><dd>{% if task.due_time %}{{ task.due_time|time:"g:i A" }}{% else %}Not set{% endif %}</dd></div>
+    <div><dt>Category</dt><dd>{{ task.category|default:"Uncategorized" }}</dd></div>
+    <div><dt>Created</dt><dd>{{ task.created_at|date:"F j, Y · g:i A" }}</dd></div>
+    <div><dt>Last updated</dt><dd>{{ task.updated_at|date:"F j, Y · g:i A" }}</dd></div>
+  </dl>
+  <div class="task-detail-actions">
+    <a class="button button-soft" href="{% url 'tasks:edit' task.pk %}"><i class="fa-regular fa-pen-to-square"></i> Edit task</a>
+    <form method="post" action="{% url 'tasks:complete' task.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="status" value="{% if task.status == 'completed' %}pending{% else %}completed{% endif %}">
+      <button class="button button-primary" type="submit"><i class="fa-solid fa-check"></i> {% if task.status == 'completed' %}Mark pending{% else %}Mark completed{% endif %}</button>
+    </form>
+    <form method="post" action="{% url 'tasks:delete' task.pk %}" onsubmit="return confirm('Delete this task?');">
+      {% csrf_token %}
+      <button class="button button-danger-soft" type="submit"><i class="fa-regular fa-trash-can"></i> Delete</button>
+    </form>
+  </div>
+</article>
+{% endblock %}

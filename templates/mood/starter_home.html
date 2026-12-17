@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Mood journal · Little Moments{% endblock %}
+{% block content %}
+<section class="page-intro mood-page-intro" data-reveal>
+  <p class="eyebrow"><span class="eyebrow-dot"></span> ALL OF YOU IS WELCOME HERE</p>
+  <h1>How is your heart today?</h1>
+  <p>There is no right way to feel. This is simply a little space to notice what is already there.</p>
+</section>
+<section class="mood-welcome-panel" data-reveal>
+  <div class="mood-orbit" aria-hidden="true"><span class="orbit orbit-one"></span><span class="orbit orbit-two"></span><span class="mood-sun">☼</span><span class="mood-orbit-star star-one">✦</span><span class="mood-orbit-star star-two">✧</span></div>
+  <div class="mood-welcome-copy"><span class="tiny-label">A GENTLE CHECK-IN</span><h2>Every feeling has<br>a place at the table.</h2><p>Bright, cloudy, complicated, calm. You don't need to change a thing about how you feel to be welcome here.</p><span class="handwritten">take a slow breath</span></div>
+</section>
+<section class="feeling-guide" data-reveal>
+  <div class="panel-heading"><div><p class="eyebrow">A LITTLE REMINDER</p><h2>Your feelings can change. You can make room for all of them.</h2></div><i class="fa-regular fa-heart guide-heart"></i></div>
+  <div class="feeling-chips" aria-label="A range of feelings"><span class="feeling-chip feeling-sun">☀ Joyful</span><span class="feeling-chip feeling-cloud">☁ Quiet</span><span class="feeling-chip feeling-peach">♡ Tender</span><span class="feeling-chip feeling-blue">☂ A little blue</span><span class="feeling-chip feeling-lilac">✧ Hopeful</span></div>
+</section>
+<a class="back-to-overview" href="{% url 'dashboard:home' %}"><i class="fa-solid fa-arrow-left"></i> Back to your overview</a>
+{% endblock %}

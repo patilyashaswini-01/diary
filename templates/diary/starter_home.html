@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}My memories · Little Moments{% endblock %}
+{% block content %}
+<section class="page-intro" data-reveal>
+  <p class="eyebrow"><span class="eyebrow-dot"></span> A PLACE TO KEEP THE LITTLE THINGS</p>
+  <h1>My memories<span class="heading-heart">♡</span></h1>
+  <p>Every story starts somewhere. This is your space to hold onto the days that feel like you.</p>
+</section>
+<section class="memory-empty-scene" data-reveal>
+  <div class="empty-scene-art" role="img" aria-label="Illustration of an open journal, a flower, and a cup of tea">
+    <div class="empty-sun"></div><div class="empty-book"><span class="book-spine"></span><span class="book-line line-a"></span><span class="book-line line-b"></span><span class="book-line line-c"></span><span class="book-flower">✿</span></div>
+    <span class="scene-stem">❋</span><span class="scene-spark spark-a">✦</span><span class="scene-spark spark-b">✧</span>
+    <span class="scene-caption handwritten">your next chapter</span>
+  </div>
+  <div class="empty-scene-copy">
+    <span class="tiny-label">A SOFT PLACE TO BEGIN</span>
+    <h2>There is no such thing<br>as a <em>too-small</em> moment.</h2>
+    <p>A warm drink. A kind word. A sky that stopped you in your tracks. Your everyday life is already a story worth noticing.</p>
+    <a class="button button-outline" href="{% url 'dashboard:home' %}"><i class="fa-solid fa-arrow-left"></i> Back to your overview</a>
+    <span class="handwritten empty-signoff">one page at a time</span>
+  </div>
+</section>
+<section class="journal-nudge" data-reveal><i class="fa-regular fa-lightbulb"></i><p><strong>A thought for later</strong><br>When your journal entries are ready, this is where your memories will find a home.</p><span>✿</span></section>
+{% endblock %}

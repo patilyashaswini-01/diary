@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block title %}Favorites · My Personal Diary{% endblock %}
+{% block content %}
+<div class="page-title-row"><div><p class="eyebrow">CLOSE TO YOUR HEART</p><h1>Favorite memories <span class="favorite-title">♡</span></h1><p class="page-subtitle">The moments you want to find again and again.</p></div><a class="btn btn-primary" href="{% url 'diary:create' %}"><i class="fa-solid fa-plus"></i> New entry</a></div>
+{% if entries %}<div class="memory-grid">{% for entry in entries %}{% include "diary/_entry_card.html" %}{% endfor %}</div>{% else %}<div class="panel empty-state list-empty"><span class="empty-icon"><i class="fa-regular fa-heart"></i></span><h2>Keep the moments you love</h2><p>Tap the heart on any entry and it will be waiting here.</p><a class="btn btn-primary-soft" href="{% url 'diary:list' %}">Explore your diary</a></div>{% endif %}
+{% endblock %}

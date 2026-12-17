@@ -1,0 +1,32 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f5fb">
+  <title>{% block title %}Daylight Tasks{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'css/site.css' %}">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="{% if user.is_authenticated %}{% url 'planner:dashboard' %}{% else %}{% url 'login' %}{% endif %}">
+      <span class="brand-icon">✳</span><span>daylight<span class="brand-light"> tasks</span></span>
+    </a>
+    {% if user.is_authenticated %}
+      <nav class="topnav">
+        <a href="{% url 'planner:dashboard' %}">Overview</a>
+        <a href="{% url 'planner:list' %}">My tasks</a>
+        <a class="nav-add" href="{% url 'planner:create' %}">＋ Add task</a>
+        <span class="nav-user">{{ user.username }}</span>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-logout" type="submit">Sign out</button></form>
+      </nav>
+    {% endif %}
+  </header>
+  <main class="page">
+    {% if messages %}<div class="messages" role="status">{% for message in messages %}<p class="message">{{ message }}</p>{% endfor %}</div>{% endif %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="footer">A little progress, one task at a time <span>♡</span></footer>
+</body>
+</html>

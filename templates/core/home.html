@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Little Moments — Your story, softly kept{% endblock %}
+{% block public_content %}
+<section class="landing-hero">
+  <div class="hero-copy" data-reveal>
+    <span class="eyebrow"><span class="eyebrow-dot"></span> A JOURNAL THAT FEELS LIKE YOURS</span>
+    <h1>Your Story,<br>Your Memories,<br><em>Your Little World.</em></h1>
+    <p class="hero-description">A quiet corner to gather your days, notice how you feel, and keep the moments you never want to lose.</p>
+    <div class="hero-actions">
+      <a class="button button-primary button-large" href="{% url 'accounts:register' %}">Get started <i class="fa-solid fa-arrow-right"></i></a>
+      <a class="button button-quiet" href="{% url 'accounts:login' %}"><i class="fa-regular fa-circle-play"></i> Welcome back</a>
+    </div>
+    <div class="hero-promise"><i class="fa-solid fa-lock"></i><span>Just for you, always private.</span><span class="promise-separator">·</span><span>No perfect words required.</span></div>
+  </div>
+  <div class="hero-visual" data-reveal data-reveal-delay="150">
+    <div class="hero-photo" role="img" aria-label="A softly lit journal on a peaceful writing desk"></div>
+    <div class="photo-wash"></div>
+    <div class="floating-note note-top"><i class="fa-solid fa-sun"></i><span>today is yours</span></div>
+    <div class="polaroid-card"><div class="polaroid-image" role="img" aria-label="A quiet meadow in golden evening light"></div><span>keep this feeling</span><i>♡</i></div>
+    <span class="hero-doodle doodle-one" aria-hidden="true">✳</span>
+    <span class="hero-doodle doodle-two" aria-hidden="true">✦</span>
+    <span class="hero-caption handwritten">a page just for you</span>
+  </div>
+  <a class="scroll-cue" href="#little-ritual"><span></span>SCROLL TO WANDER</a>
+</section>
+<section class="ritual-section" id="little-ritual">
+  <div class="section-intro" data-reveal><p class="eyebrow">A GENTLER KIND OF EVERYDAY</p><h2>Make a little room<br>for <em>yourself.</em></h2><p>No streaks to keep. No rules to follow. Just a welcoming place to come back to.</p></div>
+  <div class="feature-grid">
+    <article class="feature-card feature-lavender" data-reveal><span class="feature-icon"><i class="fa-solid fa-feather-pointed"></i></span><span class="feature-number">01</span><h3>Write it your way</h3><p>Big feelings, tiny details, unfinished thoughts. They all belong on your page.</p><span class="feature-flower" aria-hidden="true">✿</span></article>
+    <article class="feature-card feature-peach" data-reveal data-reveal-delay="100"><span class="feature-icon"><i class="fa-regular fa-face-smile"></i></span><span class="feature-number">02</span><h3>Check in with you</h3><p>Give a name to how the day felt. Every mood deserves a little space.</p><span class="feature-flower" aria-hidden="true">☼</span></article>
+    <article class="feature-card feature-blue" data-reveal data-reveal-delay="200"><span class="feature-icon"><i class="fa-regular fa-bookmark"></i></span><span class="feature-number">03</span><h3>Keep what matters</h3><p>Return to your own words and remember how far your story has travelled.</p><span class="feature-flower" aria-hidden="true">✧</span></article>
+  </div>
+</section>
+<section class="closing-note" data-reveal>
+  <span class="closing-flower" aria-hidden="true">✿</span>
+  <p class="eyebrow">WHENEVER YOU'RE READY</p>
+  <h2>Start with today.<br><em>Start with you.</em></h2>
+  <a class="button button-primary button-large" href="{% url 'accounts:register' %}">Make your little space <i class="fa-solid fa-arrow-right"></i></a>
+  <span class="handwritten closing-script">your story is worth keeping</span>
+</section>
+{% endblock %}

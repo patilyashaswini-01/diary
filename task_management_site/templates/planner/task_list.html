@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}My tasks · Daylight Tasks{% endblock %}
+{% block content %}
+<section class="welcome">
+  <div><p class="eyebrow">A LITTLE AT A TIME</p><h1>My tasks</h1><p class="subtext">Search, filter, and make progress at your pace.</p></div>
+  <a class="button button-primary" href="{% url 'planner:create' %}">＋ Add a task</a>
+</section>
+<section class="panel filter-panel">
+  <form method="get" class="filters">
+    <div class="filter-search">{{ filter_form.q }}</div>
+    {{ filter_form.status }}{{ filter_form.priority }}{{ filter_form.category }}{{ filter_form.due }}
+    <button class="button button-primary" type="submit">Filter</button>
+  </form>
+</section>
+<section class="task-list">
+  {% for task in tasks %}
+    <article class="panel task-row{% if task.status == 'completed' %} task-done{% endif %}">
+      <form method="post" action="{% url 'planner:set_status' task.pk %}">{% csrf_token %}<input type="hidden" name="status" value="{% if task.status == 'completed' %}pending{% else %}completed{% endif %}"><button class="check{% if task.status == 'completed' %} checked{% endif %}" type="submit" aria-label="Toggle completion">✓</button></form>
+      <div class="task-main">
+        <div class="task-title-line"><a class="task-name" href="{% url 'planner:detail' task.pk %}">{{ task.title }}</a><span class="priority priority-{{ task.priority }}">{{ task.get_priority_display }}</span></div>
+        {% if task.description %}<p class="task-description">{{ task.description|truncatechars:140 }}</p>{% endif %}
+        <div class="task-meta"><span class="status status-{{ task.status }}">{{ task.get_status_display }}</span>{% if task.category %}<span>{{ task.category }}</span>{% endif %}<span>{% if task.due_date %}Due {{ task.due_date|date:"M j, Y" }}{% if task.due_time %} · {{ task.due_time|time:"g:i A" }}{% endif %}{% else %}No deadline{% endif %}</span></div>
+      </div>
+      <div class="row-actions"><a href="{% url 'planner:edit' task.pk %}" aria-label="Edit task">Edit</a><a href="{% url 'planner:delete' task.pk %}" aria-label="Delete task">Delete</a></div>
+    </article>
+  {% empty %}
+    <section class="panel empty-state"><span class="auth-flower">✿</span><h2>No tasks found</h2><p>{% if request.GET %}Try clearing a filter or changing your search.{% else %}Create your first task and start making progress.{% endif %}</p><a class="button button-primary" href="{% url 'planner:create' %}">＋ Add a task</a></section>
+  {% endfor %}
+</section>
+{% endblock %}

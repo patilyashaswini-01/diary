@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Calendar · My Personal Diary{% endblock %}
+{% block content %}
+<div class="page-title-row"><div><p class="eyebrow">LIFE, ONE DAY AT A TIME</p><h1>Your calendar</h1><p class="page-subtitle">Every highlighted day holds a memory you made.</p></div><a class="btn btn-primary" href="{% url 'diary:create' %}{% if selected_date %}?date={{ selected_date }}{% endif %}"><i class="fa-solid fa-plus"></i> Add memory</a></div>
+<section class="panel calendar-panel">
+  <div class="calendar-toolbar"><a class="icon-button" href="{% url 'diary:calendar' %}?year={{ previous_month.year }}&month={{ previous_month.month }}" aria-label="Previous month"><i class="fa-solid fa-chevron-left"></i></a><h2>{{ month_name }}</h2><a class="icon-button" href="{% url 'diary:calendar' %}?year={{ next_month.year }}&month={{ next_month.month }}" aria-label="Next month"><i class="fa-solid fa-chevron-right"></i></a></div>
+  <div class="calendar-grid calendar-large">{% for dayname in "MTWTFSS" %}<div class="calendar-weekday">{{ dayname }}</div>{% endfor %}
+  {% for week in calendar_rows %}{% for day in week %}{% if day %}<a class="calendar-day {% if day in entry_dates %}has-entry{% endif %} {% if year == today.year and month == today.month and day == today.day %}is-today{% endif %} {% if selected_date and day|stringformat:'02d' in selected_date %}selected-calendar-day{% endif %}" href="{% url 'diary:calendar' %}?year={{ year }}&month={{ month }}&date={{ year }}-{{ month|stringformat:'02d' }}-{{ day|stringformat:'02d' }}">{{ day }}{% if day in entry_dates %}<span class="day-indicator"></span>{% endif %}</a>{% else %}<span class="calendar-day empty"></span>{% endif %}{% endfor %}{% endfor %}
+  </div><div class="calendar-legend"><span><i class="legend-dot"></i> Has a memory</span><span><i class="legend-today"></i> Today</span></div>
+</section>
+{% if selected_date %}<section class="panel selected-day-panel"><div class="section-heading"><div><p class="eyebrow">YOUR SELECTED DAY</p><h2>{{ selected_date|date:"F j, Y" }}</h2></div><a class="text-link" href="{% url 'diary:calendar' %}?year={{ year }}&month={{ month }}">Clear selection</a></div>
+  {% if selected_entries %}<div class="recent-list">{% for entry in selected_entries %}<a class="recent-item" href="{{ entry.get_absolute_url }}"><span class="recent-date"><strong><i class="fa-regular fa-bookmark"></i></strong></span><span class="recent-copy"><strong>{{ entry.title }}</strong><small>{{ entry.description|truncatechars:90 }}</small></span><span class="mood-pill mood-{{ entry.mood }}">{{ entry.get_mood_display }}</span></a>{% endfor %}</div>{% else %}<p class="soft-copy">No entries saved for this day yet.</p><a class="btn btn-primary-soft" href="{% url 'diary:create' %}?date={{ selected_date }}">Write about this day</a>{% endif %}
+</section>{% endif %}
+{% endblock %}

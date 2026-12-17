@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}My Diary · My Personal Diary{% endblock %}
+{% block content %}
+<div class="page-title-row"><div><p class="eyebrow">EVERY PAGE IS YOURS</p><h1>My diary</h1><p class="page-subtitle">All the moments, thoughts, and little things you chose to keep.</p></div><a class="btn btn-primary" href="{% url 'diary:create' %}"><i class="fa-solid fa-plus"></i> New entry</a></div>
+<section class="panel filter-panel">
+  <form method="get" class="filter-form">
+    <div class="search-field"><i class="fa-solid fa-magnifying-glass"></i><input type="search" class="form-control" name="q" value="{{ query }}" placeholder="Search memories, words, or tags..."></div>
+    <label class="filter-date"><span>From</span><input type="date" name="start" value="{{ start_date }}" class="form-control"></label>
+    <label class="filter-date"><span>To</span><input type="date" name="end" value="{{ end_date }}" class="form-control"></label>
+    <select name="sort" class="form-select" aria-label="Sort entries"><option value="newest" {% if sort == 'newest' %}selected{% endif %}>Newest first</option><option value="oldest" {% if sort == 'oldest' %}selected{% endif %}>Oldest first</option></select>
+    <button class="btn btn-primary-soft" type="submit">Filter</button>
+    {% if query or start_date or end_date %}<a class="clear-link" href="{% url 'diary:list' %}">Clear</a>{% endif %}
+  </form>
+</section>
+{% if entries %}<div class="memory-grid">{% for entry in entries %}{% include "diary/_entry_card.html" %}{% endfor %}</div>
+{% else %}<div class="panel empty-state list-empty"><span class="empty-icon"><i class="fa-regular fa-folder-open"></i></span><h2>{% if query or start_date or end_date %}No memories found{% else %}A fresh, blank page{% endif %}</h2><p>{% if query or start_date or end_date %}Try another search or date range.{% else %}Your memories will collect here whenever you're ready.{% endif %}</p>{% if not query and not start_date and not end_date %}<a class="btn btn-primary" href="{% url 'diary:create' %}">Write your first entry</a>{% endif %}</div>{% endif %}
+{% endblock %}

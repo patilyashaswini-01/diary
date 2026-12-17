@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}{% if is_edit %}Edit task{% else %}Add task{% endif %} · Daylight Tasks{% endblock %}
+{% block content %}
+<section class="welcome"><div><p class="eyebrow">MAKE A LITTLE PLAN</p><h1>{% if is_edit %}Edit task{% else %}Add a task{% endif %}</h1><p class="subtext">Give it the details that will help you follow through.</p></div><a class="button button-quiet" href="{% if is_edit %}{% url 'planner:detail' task.pk %}{% else %}{% url 'planner:list' %}{% endif %}">← Back</a></section>
+<form method="post" class="panel task-form">
+  {% csrf_token %}
+  {% if form.non_field_errors %}<div class="form-errors">{{ form.non_field_errors }}</div>{% endif %}
+  <div class="fields">
+    {% for field in form %}
+      <div class="field{% if field.name == 'description' %} field-wide{% endif %}">
+        <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} <span class="field-error">*</span>{% endif %}</label>
+        {{ field }}
+        {% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}
+      </div>
+    {% endfor %}
+  </div>
+  <div class="form-actions"><button class="button button-primary" type="submit">Save task</button><a class="button button-quiet" href="{% if is_edit %}{% url 'planner:detail' task.pk %}{% else %}{% url 'planner:list' %}{% endif %}">Cancel</a></div>
+</form>
+{% endblock %}

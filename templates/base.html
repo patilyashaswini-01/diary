@@ -1,0 +1,90 @@
+{% load static %}
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fbf8f6">
+  <meta name="description" content="A gentle, private place to keep the moments that make your story.">
+  <title>{% block title %}Personal Diary{% endblock %}</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Playfair+Display:wght@500;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+  <link href="{% static 'css/style.css' %}" rel="stylesheet">
+  {% block extra_head %}{% endblock %}
+</head>
+<body class="{% if user.is_authenticated %}signed-in{% else %}signed-out{% endif %}">
+{% if user.is_authenticated %}
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+    <a class="brand" href="{% url 'dashboard:home' %}" aria-label="Personal Diary dashboard">
+      <span class="brand-mark"><i class="fa-solid fa-book-open"></i></span>
+      <span class="brand-copy">little<span>moments</span></span>
+    </a>
+    <p class="nav-caption">YOUR JOURNAL</p>
+    <nav class="side-nav">
+      <a href="{% url 'dashboard:home' %}" class="side-link{% if request.resolver_match.app_name == 'dashboard' %} active{% endif %}"><i class="fa-solid fa-house"></i><span>Overview</span></a>
+      <a href="{% url 'diary:home' %}" class="side-link{% if request.resolver_match.app_name == 'diary' %} active{% endif %}"><i class="fa-regular fa-bookmark"></i><span>My memories</span></a>
+      <a href="{% url 'tasks:list' %}" class="side-link{% if request.resolver_match.app_name == 'tasks' %} active{% endif %}"><i class="fa-solid fa-list-check"></i><span>Daily Tasks</span></a>
+      <a href="{% url 'mood:home' %}" class="side-link{% if request.resolver_match.app_name == 'mood' %} active{% endif %}"><i class="fa-regular fa-face-smile"></i><span>Mood journal</span></a>
+    </nav>
+    <div class="sidebar-note">
+      <span class="note-sparkle">✳</span>
+      <p>Make room for<br>the little things.</p>
+      <span class="handwritten">they're the big things</span>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="user-avatar" aria-hidden="true">{{ user.username|first|upper }}</div>
+      <div class="user-summary"><strong>{{ user.username }}</strong><span>Your private space</span></div>
+      <button class="theme-toggle icon-button" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Toggle light and dark mode"><i class="fa-regular fa-moon"></i></button>
+    </div>
+    <form method="post" action="{% url 'accounts:logout' %}" class="logout-form">{% csrf_token %}
+      <button class="logout-button" type="submit"><i class="fa-solid fa-arrow-right-from-bracket"></i><span>Sign out</span></button>
+    </form>
+  </aside>
+  <div class="sidebar-scrim" id="sidebarScrim"></div>
+  <div class="main-column">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
+      <div class="topbar-note"><span class="topbar-note-mark">✳</span> A quiet place for your thoughts</div>
+      <div class="topbar-right">
+        <span class="today-chip"><i class="fa-regular fa-calendar"></i> {% now "D, M j" %}</span>
+        <span class="topbar-avatar">{{ user.username|first|upper }}</span>
+      </div>
+    </header>
+    <main class="page-content">
+      {% if messages %}<div class="toast-stack" aria-live="polite" aria-atomic="true">{% for message in messages %}<div class="toast-message toast-{{ message.tags|default:'info' }}" role="status"><i class="fa-solid fa-circle-check"></i><span>{{ message }}</span><button type="button" class="toast-close" data-toast-close aria-label="Dismiss notification">×</button></div>{% endfor %}</div>{% endif %}
+      {% block content %}{% endblock %}
+    </main>
+    <footer class="app-footer">Made with care, for all your little moments <span>♡</span></footer>
+  </div>
+</div>
+{% else %}
+<header class="public-nav">
+  <a class="brand" href="{% url 'core:home' %}" aria-label="Little Moments home">
+    <span class="brand-mark"><i class="fa-solid fa-book-open"></i></span>
+    <span class="brand-copy">little<span>moments</span></span>
+  </a>
+  <nav class="public-nav-actions" aria-label="Account navigation">
+    <a class="public-login" href="{% url 'accounts:login' %}">Sign in</a>
+    <button class="theme-toggle icon-button" type="button" data-theme-toggle aria-label="Switch to dark mode" title="Toggle light and dark mode"><i class="fa-regular fa-moon"></i></button>
+    <a class="button button-primary nav-cta" href="{% url 'accounts:register' %}">Begin your diary <i class="fa-solid fa-arrow-right"></i></a>
+  </nav>
+</header>
+<main class="public-content">
+  {% if messages %}<div class="toast-stack" aria-live="polite" aria-atomic="true">{% for message in messages %}<div class="toast-message toast-{{ message.tags|default:'info' }}" role="status"><i class="fa-solid fa-circle-check"></i><span>{{ message }}</span><button type="button" class="toast-close" data-toast-close aria-label="Dismiss notification">×</button></div>{% endfor %}</div>{% endif %}
+  {% block public_content %}{% block auth_content %}{% endblock %}{% endblock %}
+</main>
+<footer class="public-footer">
+  <a class="brand" href="{% url 'core:home' %}"><span class="brand-mark"><i class="fa-solid fa-book-open"></i></span><span class="brand-copy">little<span>moments</span></span></a>
+  <p>A soft place to land at the end of the day.</p>
+  <span class="footer-heart">made for your story&nbsp; ♡</span>
+</footer>
+{% endif %}
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="{% static 'js/script.js' %}"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>
